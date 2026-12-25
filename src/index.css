@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+/* "Blu notte e ghiaccio". I nomi descrivono il ruolo, così il tema scuro cambia solo i valori. */
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  --color-ground: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-tint: #e4eaf5;
+  --color-line: #d5ddea;
+  --color-control: #6f7c96;
+  --color-ink: #17213a;
+  --color-muted: #505d77;
+  --color-primary: #2f4b9a;
+  --color-on-primary: #ffffff;
+  --color-period: #a3285a;
+  --color-on-period: #ffffff;
+  --color-period-tint: #f7e1ea;
+  --color-fertile: #0f6e78;
+  --color-fertile-tint: #d8eef0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #111829;
+    --color-surface: #1a2338;
+    --color-tint: #26324f;
+    --color-line: #2e3a56;
+    --color-control: #7785a6;
+    --color-ink: #e8edf8;
+    --color-muted: #aab5cd;
+    --color-primary: #9db4ff;
+    --color-on-primary: #101a36;
+    --color-period: #f28bb5;
+    --color-on-period: #3a0a1f;
+    --color-period-tint: #43203a;
+    --color-fertile: #63cfd8;
+    --color-fertile-tint: #163c49;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-ground font-sans text-[1.0625rem] leading-normal text-ink antialiased;
+  }
+  h1 {
+    @apply text-[2rem] leading-tight font-bold tracking-tight;
+  }
+  h2 {
+    @apply text-lg leading-snug font-bold;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-2 text-center font-bold disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-primary text-on-primary active:opacity-85;
+  }
+  .btn-secondary {
+    @apply btn border border-control bg-transparent text-ink active:bg-tint;
+  }
+  .btn-danger {
+    @apply btn border border-period bg-transparent text-period active:bg-period-tint;
+  }
+  /* Riquadro unico per elenchi: le voci sono separate da linee. */
+  .list {
+    @apply divide-y divide-line overflow-hidden rounded-2xl bg-surface;
+  }
+  /* Blocco di pagina senza riquadro. */
+  .section {
+    @apply space-y-2 border-t border-line pt-4;
+  }
+  .panel {
+    @apply rounded-2xl bg-surface p-4;
+  }
+  /* Almeno 16px: evita lo zoom automatico di iOS. */
+  .field {
+    @apply mt-1 block min-h-12 w-full min-w-0 rounded-xl border border-control bg-surface px-3 py-2 text-base font-normal;
+  }
+  .label {
+    @apply block text-sm font-bold;
+  }
+  .check {
+    @apply flex min-h-11 items-start gap-3 py-2 text-sm;
+  }
+  .check input {
+    @apply mt-0.5 size-5 shrink-0 accent-primary;
+  }
+  .sheet {
+    @apply m-0 mx-auto mt-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-ground p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink backdrop:bg-black/55;
+  }
+}
